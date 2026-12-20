@@ -32,7 +32,6 @@ function toSequenceAst(node) {
         guards: node.guard === undefined ? [] : [node.guard],
         filter: node.interactions ?? [],
         bounds: node.bounds ? `${node.bounds.min ?? "0"},${node.bounds.max}` : "",
-        ...(node.bounds ? { loopBounds: { ...node.bounds } } : {}),
       });
     default: throw new Error(`Unexpected Sequence syntax node '${node.kind}'.`);
   }
