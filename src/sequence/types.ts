@@ -31,17 +31,10 @@ export interface SequenceMessage {
   y: number;
 }
 
-export interface SequenceOperandMember {
-  kind: 'message' | 'fragment' | 'ref';
-  id: string;
-}
-
 export interface SequenceFragmentOperand {
   id?: string;
   guard?: string;
   messageIds?: string[];
-  /** Ordered direct contents; messageIds remains the recursive compatibility projection. */
-  members?: SequenceOperandMember[];
   dividerY?: number;
 }
 
@@ -55,8 +48,6 @@ export interface SequenceFragment {
   label?: string;
   guard?: string;
   headerNote?: string;
-  /** Omitted bounds are distinct from explicit zero and unlimited maximum (*). */
-  loopBounds?: { min?: string; max?: string };
   x: number;
   y: number;
   width: number;
